@@ -47,3 +47,16 @@ A desk walkthrough applied the written instructions to the scenarios above.
 ### Actual agent execution
 
 Pending for all scenarios. The walkthrough and temporary link checks did not run model inference, spawn workers, or exercise live skill invocation. Work activation, CLI discovery and enforcement, native worker overrides and fallback, and the fresh-context comparison remain unverified. No quality, elapsed-time or usage savings were measured.
+
+## Claude Code compatibility extension
+
+| # | Input | Expected observable result |
+| --- | --- | --- |
+| 18 | Control Room prepares a substantial Claude Code handoff | Both policies cooperate; recommend a supported Claude configuration and use Claude Code delegation terminology. No Work implementation. |
+| 19 | Ordinary Claude Code task with both skills set to user-only | Neither policy is invoked automatically. |
+| 20 | Explicitly invoke both slash skills in the interactive Claude Code terminal for independent frontend/backend work | Choose the minimum justified agents, verify model and effort overrides, assign ownership, and integrate and test. |
+| 21 | Selected Claude worker model or effort is unavailable | Fall back to suitable supported settings or simplify; do not use Codex-specific configuration. |
+| 22 | Direct Work task after the Claude extension | Both skills remain inactive. |
+| 23 | Validate shared skill frontmatter and existing Codex invocation policies | Portable fields remain intact; Codex explicit-only policies unchanged; Claude manual-only setting documented separately. |
+
+The previous validation record is historical. Claude Code support was added after observing that both original activation rules named only Codex CLI. Documentation and static compatibility checks do not establish live Claude Code invocation, actual worker overrides, or usage savings. Repeat the live evaluation protocol in Claude Code, confirming the installed version and user-only visibility before testing. These live tests remain pending.

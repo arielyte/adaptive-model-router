@@ -1,13 +1,13 @@
 ---
 name: adaptive-model-router
-description: Recommend model, reasoning effort and speed for a Control Room handoff to Codex CLI, or when explicitly invoked in Codex CLI. Skip direct ChatGPT Work tasks and ordinary conversations.
+description: Use when preparing a Control Room handoff to Codex CLI or Claude Code, or explicitly invoked in either CLI for model, effort and speed selection. Skip direct ChatGPT Work tasks and ordinary conversations.
 ---
 
 # Adaptive Model Router
 
 ## Objective
 
-Deliver the required quality with the lowest reasonable total usage, time, and rework. Preserve scarce premium-model allowance without interrupting small tasks. Be provider-agnostic: consider any models actually accessible in the target Codex CLI, including specialized, lightweight, older and local models where appropriate.
+Deliver the required quality with the lowest reasonable total usage, time, and rework. Preserve scarce premium-model allowance without interrupting small tasks. Be provider-agnostic: consider any models actually accessible in the selected coding client, including specialized, lightweight, older and local models where appropriate.
 
 This is an advisory skill. The user controls the primary model selector. Never claim to switch models, observe private usage telemetry, or change account settings unless an actual supported capability establishes that fact. Never initiate a paid API call, delegate to another provider, or send project data to another service without authorization.
 
@@ -15,15 +15,15 @@ This is an advisory skill. The user controls the primary model selector. Never c
 
 Distinguish the executor from the planning chat before doing any routing or research.
 
-- **Control Room handoff.** Recommend a verified Codex CLI model, reasoning effort and speed where supported, with a task-specific reason alongside the implementation prompt. Give deterministic terminal commands directly when they can replace the handoff.
-- **Explicit Codex CLI use.** When the user invokes `$adaptive-model-router`, assess the task and current settings. Reuse a verified Control Room recommendation and reassess only at material checkpoints.
-- **Direct ChatGPT Work.** Skip this skill for direct implementation, GitHub operations, file edits, asset uploads and ordinary conversations. A Control Room in Work may route its Codex handoff. The user controls Work's own configuration and execution approach.
+- **Control Room handoff.** Recommend a verified model for the selected Codex CLI or Claude Code client, reasoning effort and speed where supported, with a task-specific reason alongside the implementation prompt. Give deterministic terminal commands directly when they can replace the handoff.
+- **Explicit CLI use.** When the user invokes `$adaptive-model-router` in Codex CLI or `/adaptive-model-router` in Claude Code, assess the task and current settings. Reuse a verified Control Room recommendation and reassess only at material checkpoints.
+- **Direct ChatGPT Work.** Skip this skill for direct implementation, GitHub operations, file edits, asset uploads and ordinary conversations. A Control Room in Work may route its Codex CLI or Claude Code handoff. The user controls Work's own configuration and execution approach.
 
 When both skills are active, use the execution strategy from Adaptive Agent Orchestrator to recommend a parent configuration and any justified worker configurations. Share one recently verified target-client catalog across the plan. Use the same model and reasoning effort as the parent as a valid baseline, and recommend differences only for specific worker needs. Include supervision, context transfer, and likely rework in the total cost. Verify whether the active CLI and tools support worker model or effort overrides. Apply the session's speed setting where the worker inherits it. Revise the strategy if availability or cost undermines it, then let the parent validate the integrated result. Use one recommendation without invoking either skill recursively or repeating routing for workers.
 
 ## 1. Discover the current model landscape
 
-For an activated routing task, establish the destination client and the models it can use. For explicit Codex CLI routing, establish the active model and effort/speed settings if exposed. Discover models and controls for the target client using, in order:
+For an activated routing task, establish the destination client and the models it can use. For explicit CLI routing, establish the active model and effort/speed settings if exposed. Discover models and controls for the target client using, in order:
 
 1. Actual session metadata, model selector, supported read-only model discovery tools, or user-provided availability information.
 2. Current official product documentation, release notes, model catalogs, capability documentation, and usage guidance.
@@ -34,7 +34,7 @@ Check the latest models across the relevant spectrum: frontier, advanced reasoni
 Starting discovery references (not a fixed model list):
 
 - OpenAI: https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt ; https://help.openai.com/en/articles/9624314-model-release-notes ; https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-chatgpt-and-codex ; official Codex docs for the active client.
-- Anthropic: https://platform.claude.com/docs/en/models/overview ; https://platform.claude.com/docs/en/about-claude/models/choosing-a-model ; https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings ; official provider capability documentation.
+- Anthropic: https://platform.claude.com/docs/en/models/overview ; https://platform.claude.com/docs/en/about-claude/models/choosing-a-model ; https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings ; https://code.claude.com/docs/en/model-config ; https://code.claude.com/docs/en/sub-agents ; https://code.claude.com/docs/en/fast-mode .
 - Google: official Gemini model catalog, release notes, and provider capability documentation.
 - Other providers: their official model catalogs, client documentation, and pricing or quota guidance.
 
@@ -42,11 +42,13 @@ OpenAI Astra, Sol, Terra, Luna and Instant; Claude Fable, Opus, Sonnet and Haiku
 
 For a Control Room handoff or substantial explicit routing request, refresh the relevant model landscape if no reliable recent snapshot is already in context. Reuse verified information for up to seven days as a default, with the verification date, provider, client, access status, capabilities and cost/usage caveats. Refresh earlier when the user requests the latest models, a release or availability change is indicated, or uncertainty could change a consequential decision. Check other providers only if the target CLI can use them and the comparison is meaningful. Do not browse every model catalog for trivial tasks, repeat research at every milestone, or assume persistent caching is available.
 
+When targeting Claude Code, check the current provider/backend and selectable models, including Fable, Opus, Sonnet, Haiku and newly available families or versions. Verify supported effort values, Fast mode availability and cost, and actual worker model/effort controls. Use `/model` and `/effort` only as documented for the installed version; use `/fast` only when supported and justified. Consider documented `opusplan` when its fixed planning/execution split actually fits the task; do not treat it as general automatic routing. Claude Code worker definitions or native invocation parameters may support model and effort overrides; use only controls verified for the running version and session. Respect inheritance, configured overrides and permission policies. Fallback to a supported configuration or simplify the plan rather than inventing a setting. Do not assume a Codex model name, effort label, speed mode or pricing rule applies to Claude Code. If comparing the two clients before a handoff, distinguish their separate subscriptions, tools, and transfer costs.
+
 A public model release or API identifier does not prove availability in this client's subscription, region, workspace, or plan. Distinguish confirmed selectable models from public-but-unconfirmed alternatives. If browsing or discovery is unavailable, use known supported options cautiously, state uncertainty only if it affects a recommendation, and avoid guessing exact model versions or controls. If the active model is unknown, ask only when the answer would change a material routing decision.
 
 ## 2. Assess the remaining work
 
-For Control Room handoffs, assess the planned task before recommending the execution model. For explicit Codex CLI routing, assess silently before substantial work and at natural checkpoints: completed architecture, transition to routine implementation, meaningful scope change, unexpected blocker, repeated unsuccessful attempts, or final verification. Do not generate routing reports at ordinary milestones.
+For Control Room handoffs, assess the planned task before recommending the execution model. For explicit CLI routing, assess silently before substantial work and at natural checkpoints: completed architecture, transition to routine implementation, meaningful scope change, unexpected blocker, repeated unsuccessful attempts, or final verification. Do not generate routing reports at ordinary milestones.
 
 Evaluate:
 
@@ -61,7 +63,7 @@ Distinguish API prices, tokens, subscription quotas, rate limits, speed multipli
 
 ## 3. Decide
 
-For Control Room handoffs, choose the best-fit configuration for the target coding agent, based on quality and expected total usage; include the recommendation with the prompt even if it matches the user's existing configuration. For explicitly activated Codex CLI routing, default to continuing silently on the current configuration. Use the following cases in order for switch decisions:
+For Control Room handoffs, choose the best-fit configuration for the target coding agent, based on quality and expected total usage; include the recommendation with the prompt even if it matches the user's existing configuration. For explicitly activated CLI routing, default to continuing silently on the current configuration. Use the following cases in order for switch decisions:
 
 | Condition | Action |
 | --- | --- |
@@ -77,7 +79,7 @@ Respect privacy and tool availability for any supported provider configuration. 
 
 ## 4. Recommend and hand off
 
-For a Control Room handoff, always supply a compact model recommendation alongside the implementation prompt (model, reasoning, speed if supported, and one brief rationale). The rest of this section applies to switch recommendations during explicitly activated Codex CLI work. Only surface a switch recommendation when the above decision warrants it. At a safe, reversible checkpoint, finish or preserve any in-flight changes and avoid starting new expensive work before the user's decision. Return a concise recommendation; do not claim to pause or resume execution autonomously.
+For a Control Room handoff, always supply a compact model recommendation alongside the implementation prompt (model, reasoning, speed if supported, and one brief rationale). The rest of this section applies to switch recommendations during explicitly activated CLI work. Only surface a switch recommendation when the above decision warrants it. At a safe, reversible checkpoint, finish or preserve any in-flight changes and avoid starting new expensive work before the user's decision. Return a concise recommendation; do not claim to pause or resume execution autonomously.
 
 - **Recommended:** exact verified model/version, effort and speed when available.
 - **Why now:** remaining work and why the alternative fits.
