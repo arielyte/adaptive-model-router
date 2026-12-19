@@ -1,98 +1,61 @@
-# Adaptive Model Router
+# Adaptive Model Router and Adaptive Agent Orchestrator
 
-Choose the right AI model for the job, not just the most powerful one.
+Two independent Agent Skills help prepare and execute Codex CLI work.
 
-Adaptive Model Router is a reusable Agent Skill for ChatGPT Work, Codex, Claude, Claude Code and other compatible agents. It helps you choose a model, reasoning effort and speed while protecting quality and saving usage.
+- **Adaptive Model Router** recommends the model, reasoning effort and speed the task calls for. It checks current authoritative sources when needed and distinguishes models you can select from public releases whose availability is uncertain. The router lives at [the repository root](SKILL.md).
+- **Adaptive Agent Orchestrator** decides how to organize the work. It weighs terminal commands or a script, one agent, independent review, sequential or parallel delegation, and a mix of dependent and parallel work. Its instructions are in [the orchestrator skill folder](skills/adaptive-agent-orchestrator/SKILL.md).
 
-## How it works
+The two decisions are separate so you can use either skill on its own. Together, they choose the execution strategy first, then use one verified model catalog to recommend settings for the parent and any justified workers. The plan can change if model access or delegation costs change. The parent verifies the integrated result.
 
-Think of ChatGPT Work (or another planning chat) as your **Control Room**: the place where you plan projects, decide what to build and either carry out the work or hand it to a coding agent.
+## From Control Room to Codex CLI
 
 ```mermaid
 flowchart TD
-    A["Control Room: plan the task"] --> B["Adaptive Model Router: assess the task"]
-    B --> C{"Who will do the work?"}
-    C -->|Coding agent| D["Recommend model and settings + implementation prompt"]
-    C -->|Control Room itself| E{"Would switching materially help?"}
-    E -->|Yes| F["Recommend a switch before implementation"]
-    E -->|No| G["Continue with current model"]
-    D --> H["Execute and reassess at meaningful milestones"]
-    F --> H
-    G --> H
+    A["Control Room plans the task"] --> B{"Codex CLI handoff?"}
+    B -->|Yes| C["Orchestrator chooses the strategy"]
+    B -->|Direct Work task| D["Work uses the user's chosen approach"]
+    C -->|Terminal operation| E["Use commands"]
+    C -->|Implementation| F["Router recommends Codex settings"]
+    F --> G["Control Room returns the plan and prompt"]
+    G --> H["Codex executes and verifies"]
 ```
 
-### 1. When the Control Room hands work to Codex or Claude Code
+Ask your Control Room to use either or both skills when preparing a Codex CLI implementation prompt. For substantial work, the handoff includes the strategy, primary settings, any justified workers and their settings, dependencies, verification and the implementation prompt. Use the settings your Codex session supports, then run the prompt. A straightforward terminal task can go straight to commands.
 
-Ask your planning agent to prepare an implementation prompt. The skill evaluates which available model is best suited to that task and includes the recommended model, reasoning effort and speed alongside the prompt.
+A Control Room may run in ChatGPT Work. Direct Work tasks, including file edits, GitHub operations, asset uploads and ordinary conversations, are outside both skills' scope. You control Work's model and execution approach, including when the same chat acts as your Control Room.
 
-For example, a complex architectural decision might warrant a frontier model at high reasoning effort. A well-defined implementation with reliable tests might only need a balanced model at medium effort.
+In Codex CLI, explicitly mention `$adaptive-agent-orchestrator`, `$adaptive-model-router`, or both. You can use `/skills` to find them. Both packages set Codex's explicit-only invocation policy. In a Control Room, explicitly provide or select the skill instructions for the Codex handoff.
 
-Select the recommended configuration in your coding agent, then run the prompt. The execution agent can use the skill again at major milestones if the work changes substantially.
+### When multiple agents are worthwhile
 
-### 2. When the Control Room does the work itself
+Consider parallel workers for substantial independent work with a stable interface and separate write ownership. For example, frontend and backend workers can work concurrently after agreeing on the API contract. A migration with application changes that depend on its result should proceed in order. A consequential change may benefit from a separate reviewer. A single agent usually suits tightly coupled debugging, and a script can handle hundreds of uniform edits.
 
-Before substantial implementation, the skill checks whether the current model is a good fit.
+Delegate only when the expected benefit covers the time and usage spent on handoffs, duplicated context, integration and rework. Use native delegation only when your session supports it and you have authorized it. [Codex subagent documentation](https://learn.chatgpt.com/docs/agent-configuration/subagents)
 
-- If switching would meaningfully improve quality or save substantial usage without sacrificing results, it recommends a model and settings before the expensive phase.
-- If the current configuration is suitable, the task is small, or the savings are negligible, it simply continues working.
+## Install or update
 
-During longer tasks it reassesses silently at natural checkpoints. If a switch becomes worthwhile, it provides a short handoff so you can resume without repeating completed work.
+### Personal Codex CLI skills from a local checkout
 
-### 3. When working directly in a coding agent
-
-You can also use the skill without a Control Room. Ask the coding agent to evaluate the task before implementation, or invoke the skill explicitly (for example, `$adaptive-model-router` in Codex).
-
-If the Control Room already supplied a well-supported model recommendation, reuse it rather than repeating the same research unnecessarily.
-
-## How it chooses a model
-
-The skill considers the work still remaining, required quality, complexity, tools, available models, usage, switching overhead and potential rework.
-
-It checks current official model catalogs, release notes and capabilities when relevant information is missing or stale. It can compare new and existing OpenAI, Anthropic, Google and other available models, including local and specialized models. It does not depend on a fixed ranking or assume that a newly announced model is available on your account.
-
-It recommends a cheaper configuration only when comparable quality is reasonably expected and the **absolute savings are meaningful**. A large percentage saving on a tiny task is still a tiny saving. Recent verified model information can be reused to avoid spending more usage researching models than the switch would save.
-
-| Situation | What the skill should do |
-| --- | --- |
-| Premium model correcting a typo | Keep the current model and finish |
-| Architecture settled; substantial routine implementation remains | Consider a lower-cost model or effort setting |
-| Many identical edits | Consider a script instead of more AI inference |
-| Difficult bug survives several attempts | Reassess the approach and consider escalation |
-| Missing credentials or permissions | Address the access blocker, not the model |
-| Task nearly finished or equivalent quality uncertain | Keep the current model |
-
-## Install
-
-### ChatGPT Work or Claude / Cowork
-
-Download [adaptive-model-router.zip from the latest release](../../releases/latest) and upload it through your client's custom skills interface, if available. Skill installation and activation depend on your client and account.
-
-### Codex or other compatible CLI
+Run this in the reviewed checkout. Each link is optional and uses a separate name in the personal Agent Skills directory. The commands fail if the corresponding destination already exists. Keep the checkout in place and update it to a reviewed revision when you want to update the linked skills.
 
 ```bash
-mkdir -p ~/.agents/skills
-git clone https://github.com/arielyte/adaptive-model-router.git ~/.agents/skills/adaptive-model-router
+skill_source="$(pwd -P)"
+mkdir -p "$HOME/.agents/skills"
+ln -sT "$skill_source" "$HOME/.agents/skills/adaptive-model-router"
+ln -sT "$skill_source/skills/adaptive-agent-orchestrator" \
+  "$HOME/.agents/skills/adaptive-agent-orchestrator"
 ```
 
-### Claude Code
+These commands use GNU `ln`. Codex supports symlinked skill folders. Restart the CLI if changes do not appear. [Codex skill installation and invocation](https://learn.chatgpt.com/docs/build-skills)
 
-```bash
-mkdir -p ~/.claude/skills
-git clone https://github.com/arielyte/adaptive-model-router.git ~/.claude/skills/adaptive-model-router
-```
+### Existing router installation
 
-To update a Git-based installation, run `git pull --ff-only` inside the installed skill directory.
+A Git checkout at `~/.agents/skills/adaptive-model-router` still uses its root `SKILL.md`. Once the reviewed revision is available on its configured upstream, update that checkout with `git -C "$HOME/.agents/skills/adaptive-model-router" pull --ff-only`. Use the local checkout instructions above if you want to link the reviewed changes before publication, after moving the existing installation aside yourself. To install the orchestrator separately, run just the directory creation and orchestrator link from the reviewed source checkout. If your CLI already lists the nested skill from an existing install, use that entry and skip a duplicate link.
 
-## Personal instructions (recommended)
+For a Control Room that accepts local skills, provide the orchestrator skill folder and the router's root `SKILL.md` with its adjacent `agents/openai.yaml` in a separate skill folder. Follow the client's import instructions and select the skills for Codex handoff planning. Older release archives contain the policies from their release and require an updated package to pick up these instructions.
 
-Add the following to your planning agent's personal instructions to encourage consistent use:
+## Limits and test status
 
-> When acting as my Control Room, use the adaptive-model-router skill for substantial work. Before preparing an implementation prompt for Codex, Claude Code or another execution agent, evaluate the best available model, reasoning effort and speed for the task using current authoritative model information. Include the recommended configuration with the prompt. When implementing work yourself, assess the current configuration before substantial execution. Recommend a switch only if it would materially improve quality or save meaningful usage without compromising results. Otherwise proceed normally. Reassess silently at meaningful milestones, reuse recent model information and provide a concise handoff when a switch is worthwhile.
+The skills provide instructions. You select the primary model. Supported reasoning effort and speed depend on the model and session, and worker overrides depend on the available tools and policy. Codex documents model and effort overrides for subagents, parent sandbox and approval inheritance, and a service tier that follows the root session. The skills need no runtime dependencies or API service. [Codex model selection](https://learn.chatgpt.com/docs/models) · [Codex subagent settings](https://learn.chatgpt.com/docs/agent-configuration/subagents) · [Configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference)
 
-## Limitations and status
-
-This is an advisory skill, not a model-control API. It recommends a configuration; you select it in your client. It cannot guarantee access to live usage data, every model, or automatic switching. Savings and quality judgments are estimates unless measured. Cross-provider handoffs require authorization and compatible tools.
-
-v1.0.0 is available. The package has been structurally checked, and initial simulated routing trials have been reported. Real-world usage savings, automatic activation and reliable cross-client behavior still need validation.
-
-See [SKILL.md](SKILL.md) for the full decision policy.
+See [the test scenarios and validation record](TESTING.md) for static checks, simulated decisions and pending live evaluations. Usage savings have yet to be measured.
