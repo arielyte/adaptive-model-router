@@ -1,43 +1,44 @@
 ---
 name: adaptive-agent-orchestrator
-description: Use when preparing a Control Room handoff to Codex CLI or Claude Code, or explicitly invoked in either CLI to organize software development work. Skip direct ChatGPT Work tasks and ordinary conversations.
+description: Organize substantial software development for a Control Room handoff or on explicit request in Codex CLI, Claude Code or Antigravity CLI. Skip ordinary conversations and direct ChatGPT Work.
 ---
 
 # Adaptive Agent Orchestrator
 
 ## Activation
 
-Use this policy only in a Control Room preparing a Codex CLI or Claude Code implementation prompt or execution plan, or when the user explicitly invokes `$adaptive-agent-orchestrator` in Codex CLI or `/adaptive-agent-orchestrator` in Claude Code. A Control Room in ChatGPT Work plans the handoff. If Work is executing directly, including editing files, GitHub operations or asset uploads, skip this skill and leave execution choices to the user. Workers receiving a handoff carry out their assigned scope without reapplying this policy.
+Use this policy for substantial Control Room handoffs to Codex CLI, Claude Code or Google Antigravity CLI (`agy`), or when the user explicitly invokes it in one of those CLIs. In a coding CLI, stop here unless the user explicitly requested this skill. Ordinary ChatGPT conversations and direct ChatGPT Work are outside scope, including Work implementation, file edits, GitHub operations and asset uploads. A Control Room in Work may prepare an external CLI handoff. Workers follow their assigned scope without reapplying this policy.
 
 ## Choose the simplest strategy that meets acceptance criteria
 
-Identify deliverables, required checks, available tools and expertise, and the order in which results become usable. Assess difficulty separately from volume. Estimate elapsed-time or quality benefits against additional usage, supervision, context transfer and duplication, integration risk, and likely rework. Check shared mutable state and file ownership before splitting implementation.
+Identify deliverables, required checks, tools, dependencies and file ownership. Weigh difficulty separately from volume. Compare expected improvements in elapsed time or quality with usage, supervision, context transfer, integration and rework.
 
 | Strategy | When it fits |
 | --- | --- |
-| Terminal commands or deterministic script | The operation is well defined or repetitive. Scope it, preview bulk changes where useful, and verify the result. |
-| One implementing agent | Default for routine edits and tightly coupled work, including difficult debugging that needs one coherent model of the system. |
-| One implementing agent, then independent review | Consequential changes where a separate reviewer can test assumptions or catch meaningful regressions. |
-| Sequential delegation | A later task consumes an earlier result and distinct expertise or independent verification justifies a handoff. Otherwise keep the sequence with one agent. |
-| Parallel delegation | Independent, substantial tasks can proceed under a stable contract with separate ownership and a credible net benefit. |
-| Hybrid | Independent branches can proceed concurrently after explicit prerequisites and rejoin at an integration check. |
+| Terminal commands or a deterministic script | The operation is well defined or repetitive. Bound the scope, preview bulk changes when useful and verify results. |
+| One implementing agent | Default for routine changes and tightly coupled tasks that benefit from one coherent view. |
+| Antigravity native Orchestrator | One task benefits from deeper planning and substantial execution. Antigravity handles planner/executor handoffs within one conversation. Use that built-in loop directly. |
+| Sequential delegation | A later phase needs an earlier result and distinct expertise or verification justifies handing it off. |
+| Parallel subagents | Substantial independent slices have stable contracts and separate ownership. Dependencies can gate a later round of parallel work. |
+| Implementation followed by independent review | Consequential changes warrant a fresh check of assumptions or regressions. Start the reviewer from a defined revision or diff. |
+| User-mediated cross-provider handoff | Another client brings suitable tools, capabilities, available allowance or a useful independent perspective. The benefit covers transfer and integration. |
 
-Treat delegation as optional. Report real access or permission blockers and continue independent permitted work. If a worker configuration is unavailable, use a supported baseline when suitable, simplify the plan, or report the limitation.
+Use a supported baseline, simplify, or report the limitation if a worker setting is unavailable. Continue permitted work if access or permission blocks one part.
 
 ## Delegate within scope
 
-In Codex CLI or Claude Code, use available native delegation tools only with user authorization and within session restrictions. Keep sandbox, approvals, permissions and usage limits in force. Keep delegation flat by default. Assign non-overlapping write ownership or use isolated worktrees for parallel implementation. Give shared files a single owner where possible, and reserve explicit reconciliation for worktree overlap.
+Use native delegation only with user authorization and within session restrictions. Keep sandbox, approvals, permissions and usage limits in force. Keep delegation flat by default. Use non-overlapping write ownership or isolated worktrees for concurrent implementation. Assign shared files a single owner, serialize their edits, or plan explicit worktree reconciliation.
 
-In Claude Code, prefer native subagents for bounded delegated work. Verify supported model/effort overrides and worktree isolation against the running version and session; if a worktree branches from the default branch rather than the current HEAD, ensure the worker receives the correct prerequisite state. Do not enable experimental agent teams, nested agents, cross-session messaging or extra services by default. Use supported inherited settings or one agent when delegation controls are unavailable. Do not assume Codex-specific tools or settings exist in Claude Code.
+- **Codex and Claude Code.** Verify native worker model and effort overrides, inherited settings, permissions and worktree behavior in the running session. Confirm each worker receives the intended base and prerequisites, especially if the client's default worktree starts from a different revision. Avoid experimental teams, nested agents and extra services by default.
+- **Antigravity.** Check `/agents` and the available native tools or definitions. Google documents `inherit`, `flash` and `pro` model tiers for custom subagents. Confirm the effective model if it matters. Verify explicit overrides against the actual schema before using them, and avoid assigning a primary model ID or arbitrary effort to a worker. Workers start with fresh conversation context. Check workspace options (`inherit`, isolated Git worktree `branch`, or shared storage `share`), correct base, write scopes, terminal sandbox, MCP access and permission prompts. Parent restrictions still apply. Use scoped read-only review where possible. [Custom subagents](https://antigravity.google/docs/subagents/?tab=cli) · [Permissions](https://antigravity.google/docs/permissions/?tab=cli)
+- **Antigravity agent patterns.** Native Orchestrator uses two roles in the same conversation. Use a separate worker only for a task that independently warrants delegation or review. Keep Swarm, Boost, Teamwork and agent-spawning workflows off unless the user explicitly authorizes the specific mode and the expected benefit justifies its usage and coordination. [Agent patterns](https://antigravity.google/docs/learn/choosing-an-agent-pattern/)
 
-Give each worker a proportional handoff covering responsibility and objective, expected deliverables, relevant context and files, dependencies, allowed changes, acceptance criteria and required checks. Request a short report of findings or changed paths, checks and results, and blockers. The parent integrates results, resolves conflicts and verifies the complete deliverable against the acceptance criteria.
+## Hand off and verify
 
-## Coordinate with Adaptive Model Router
+For every worker or cross-client session, specify the owner and objective, base branch or revision, allowed paths and operations, shared contracts, dependencies, deliverables, acceptance criteria and checks. Use a short common report with changed paths or findings, test results and blockers. For independent review, pass the specific revision or diff and review criteria and keep the reviewer read-only unless explicitly requested otherwise.
 
-This skill works on its own with the user's current or supported default configuration if suitable. When both skills are active, choose the strategy first. Pass the resulting roles and tool needs to the router for the parent and any justified workers. Revise the strategy if availability or total delegation cost changes the decision. Keep one shared model catalog and one execution recommendation. Apply each skill once to its part of the decision without invoking the other recursively. The parent validates the integrated result.
+Let the user launch external clients and carry approved context between them unless they explicitly authorize a supported mechanism. Share only the minimum approved context. Never automatically start another client, share credentials, transfer sensitive project data or bypass limits. Isolate cross-client writes on branches or worktrees when needed, and assign an integration owner. The parent or integration owner reconciles changes and runs the required checks on the combined result.
 
-## Output
+This skill works with the current or supported default settings. If the router is active, choose the strategy first and pass it the roles and tool needs. Share one discovery pass, revisit the plan if cost or access changes, and avoid recursive invocation.
 
-For a substantial Control Room handoff, give one concise recommendation followed by the implementation prompt. Include the strategy, primary model, reasoning effort and speed when supported, worker responsibilities and supported settings if applicable, dependencies and verification. With no router, use the current or default supported settings where appropriate and label consequential uncertainty. Include any needed delegation authorization in the handoff only if the user has granted it.
-
-For simple tasks, omit the orchestration report. For a straightforward terminal operation, give the command when it can replace the handoff. In explicit CLI use, apply the selected strategy with minimal narration.
+For a substantial Control Room handoff, give one concise strategy and configuration recommendation followed by the implementation prompt. Include client, primary settings, any justified workers, dependencies, verification and any authorization already granted. Label consequential uncertainty. For simple work, use the command or one agent and skip the orchestration report.

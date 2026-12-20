@@ -1,94 +1,44 @@
 ---
 name: adaptive-model-router
-description: Use when preparing a Control Room handoff to Codex CLI or Claude Code, or explicitly invoked in either CLI for model, effort and speed selection. Skip direct ChatGPT Work tasks and ordinary conversations.
+description: Recommend a coding client, model and reasoning settings for a substantial Control Room handoff or on explicit request in Codex CLI, Claude Code or Antigravity CLI. Skip ordinary conversations and direct ChatGPT Work.
 ---
 
 # Adaptive Model Router
 
-## Objective
+## Activation
 
-Deliver the required quality with the lowest reasonable total usage, time, and rework. Preserve scarce premium-model allowance without interrupting small tasks. Be provider-agnostic: consider any models actually accessible in the selected coding client, including specialized, lightweight, older and local models where appropriate.
+Use this advisory policy for a substantial Control Room handoff to Codex CLI, Claude Code or Google Antigravity CLI (`agy`), or when the user explicitly invokes it in one of those CLIs. In a coding CLI, stop here unless the user explicitly requested this skill. Ordinary ChatGPT conversations and direct ChatGPT Work are outside scope, including Work implementation, file edits, GitHub operations and asset uploads. A Control Room in Work may prepare an external CLI handoff.
 
-This is an advisory skill. The user controls the primary model selector. Never claim to switch models, observe private usage telemetry, or change account settings unless an actual supported capability establishes that fact. Never initiate a paid API call, delegate to another provider, or send project data to another service without authorization.
+Respect the user's chosen client. When the user leaves the choice open, compare plausible clients from all three ecosystems. Any can be the first choice. The user selects the primary configuration. Leave authentication, billing and global settings alone. Give deterministic commands directly when they replace the handoff.
 
-## 0. Activation and scope
+When both skills are active, start with the execution strategy from Adaptive Agent Orchestrator. Route the parent and any justified workers using one shared discovery pass. Revisit the strategy if availability or total cost changes the decision. Apply each skill once, without recursive routing or worker-by-worker research.
 
-Distinguish the executor from the planning chat before doing any routing or research.
+## Discover only what could change the decision
 
-- **Control Room handoff.** Recommend a verified model for the selected Codex CLI or Claude Code client, reasoning effort and speed where supported, with a task-specific reason alongside the implementation prompt. Give deterministic terminal commands directly when they can replace the handoff.
-- **Explicit CLI use.** When the user invokes `$adaptive-model-router` in Codex CLI or `/adaptive-model-router` in Claude Code, assess the task and current settings. Reuse a verified Control Room recommendation and reassess only at material checkpoints.
-- **Direct ChatGPT Work.** Skip this skill for direct implementation, GitHub operations, file edits, asset uploads and ordinary conversations. A Control Room in Work may route its Codex CLI or Claude Code handoff. The user controls Work's own configuration and execution approach.
+1. Check session metadata, the model picker, supported read-only commands or user-provided availability. Establish the client, account access, selectable identifiers and active settings as needed. When a Control Room cannot see an account, mark availability or quota as unconfirmed.
+2. Check current official catalogs, controls and usage docs for plausible configurations. Include newer families, partner models, and fast, specialized or local options where supported. A public release, API identifier or displayed quota group alone does not establish client access.
+3. Use relevant independent results or representative user tests only when they could resolve a consequential choice. Reuse reliable findings for up to seven days by default, recording date, client, access and usage caveats. Refresh sooner on a material version, access or task change. Treat quota readings as time-sensitive and skip them when they cannot change the decision.
 
-When both skills are active, use the execution strategy from Adaptive Agent Orchestrator to recommend a parent configuration and any justified worker configurations. Share one recently verified target-client catalog across the plan. Use the same model and reasoning effort as the parent as a valid baseline, and recommend differences only for specific worker needs. Include supervision, context transfer, and likely rework in the total cost. Verify whether the active CLI and tools support worker model or effort overrides. Apply the session's speed setting where the worker inherits it. Revise the strategy if availability or cost undermines it, then let the parent validate the integrated result. Use one recommendation without invoking either skill recursively or repeating routing for workers.
-
-## 1. Discover the current model landscape
-
-For an activated routing task, establish the destination client and the models it can use. For explicit CLI routing, establish the active model and effort/speed settings if exposed. Discover models and controls for the target client using, in order:
-
-1. Actual session metadata, model selector, supported read-only model discovery tools, or user-provided availability information.
-2. Current official product documentation, release notes, model catalogs, capability documentation, and usage guidance.
-3. Relevant task-specific evaluations, preferably recent independent results or the user's own representative tests, when the decision is consequential and official descriptions are insufficient.
-
-Check the latest models across the relevant spectrum: frontier, advanced reasoning, balanced, fast/lightweight, specialized coding or multimodal, older supported versions, and local models where applicable. Include supported effort and speed combinations; a strong model at lower effort may be a better choice than another model at high effort. Do not assume a strict family ranking for every task.
-
-Starting discovery references (not a fixed model list):
-
-- OpenAI: https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt ; https://help.openai.com/en/articles/9624314-model-release-notes ; https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-chatgpt-and-codex ; official Codex docs for the active client.
-- Anthropic: https://platform.claude.com/docs/en/models/overview ; https://platform.claude.com/docs/en/about-claude/models/choosing-a-model ; https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings ; https://code.claude.com/docs/en/model-config ; https://code.claude.com/docs/en/sub-agents ; https://code.claude.com/docs/en/fast-mode .
-- Google: official Gemini model catalog, release notes, and provider capability documentation.
-- Other providers: their official model catalogs, client documentation, and pricing or quota guidance.
-
-OpenAI Astra, Sol, Terra, Luna and Instant; Claude Fable, Opus, Sonnet and Haiku; and Gemini's reasoning, balanced, and lightweight families are discovery examples only. Discover newly released families and versions without editing this skill.
-
-For a Control Room handoff or substantial explicit routing request, refresh the relevant model landscape if no reliable recent snapshot is already in context. Reuse verified information for up to seven days as a default, with the verification date, provider, client, access status, capabilities and cost/usage caveats. Refresh earlier when the user requests the latest models, a release or availability change is indicated, or uncertainty could change a consequential decision. Check other providers only if the target CLI can use them and the comparison is meaningful. Do not browse every model catalog for trivial tasks, repeat research at every milestone, or assume persistent caching is available.
-
-When targeting Claude Code, check the current provider/backend and selectable models, including Fable, Opus, Sonnet, Haiku and newly available families or versions. Verify supported effort values, Fast mode availability and cost, and actual worker model/effort controls. Use `/model` and `/effort` only as documented for the installed version; use `/fast` only when supported and justified. Consider documented `opusplan` when its fixed planning/execution split actually fits the task; do not treat it as general automatic routing. Claude Code worker definitions or native invocation parameters may support model and effort overrides; use only controls verified for the running version and session. Respect inheritance, configured overrides and permission policies. Fallback to a supported configuration or simplify the plan rather than inventing a setting. Do not assume a Codex model name, effort label, speed mode or pricing rule applies to Claude Code. If comparing the two clients before a handoff, distinguish their separate subscriptions, tools, and transfer costs.
-
-A public model release or API identifier does not prove availability in this client's subscription, region, workspace, or plan. Distinguish confirmed selectable models from public-but-unconfirmed alternatives. If browsing or discovery is unavailable, use known supported options cautiously, state uncertainty only if it affects a recommendation, and avoid guessing exact model versions or controls. If the active model is unknown, ask only when the answer would change a material routing decision.
-
-## 2. Assess the remaining work
-
-For Control Room handoffs, assess the planned task before recommending the execution model. For explicit CLI routing, assess silently before substantial work and at natural checkpoints: completed architecture, transition to routine implementation, meaningful scope change, unexpected blocker, repeated unsuccessful attempts, or final verification. Do not generate routing reports at ordinary milestones.
-
-Evaluate:
-
-- Required deliverables, acceptance criteria, reasoning difficulty, uncertainty, context size and tool needs.
-- Remaining volume and complexity, rather than the original task or sunk usage.
-- Probability and consequence of errors, context loss, and rework.
-- Expected absolute savings, latency, usage reset constraints and remaining allowance if genuinely visible.
-- Switching, checkpointing, rediscovery, and validation overhead.
-- Availability of a cheaper effort/speed combination, suitable tools, and verified user access.
-
-Distinguish API prices, tokens, subscription quotas, rate limits, speed multipliers, and separate provider allowances. They are not interchangeable. Do not invent token estimates, monetary savings, remaining allowance, or percentages. Use qualitative estimates with reasons if reliable measurements are absent. A percentage reduction on a tiny task is not a meaningful absolute saving.
-
-## 3. Decide
-
-For Control Room handoffs, choose the best-fit configuration for the target coding agent, based on quality and expected total usage; include the recommendation with the prompt even if it matches the user's existing configuration. For explicitly activated CLI routing, default to continuing silently on the current configuration. Use the following cases in order for switch decisions:
-
-| Condition | Action |
+| Client | Controls to verify |
 | --- | --- |
-| Missing access, data, permissions or tools is the actual blocker | Resolve or report the blocker; a stronger model is not a substitute. |
-| Current configuration is materially unlikely to meet the acceptance criteria, or repeated attempts indicate a reasoning limitation | Consider a stronger model, higher effort, or more suitable specialized model. Escalate when the expected improvement justifies the cost. |
-| Task is nearly finished, or expected net absolute savings are immaterial | Keep the current configuration. Low task complexity alone does not establish negligible consumption. |
-| A verified alternative is likely to meet the same acceptance criteria, substantial work remains, and net savings clearly exceed switching and likely rework costs | Recommend the alternative at a safe checkpoint. |
-| Quality, access, savings or transferability is too uncertain for a downgrade | Keep the current configuration or test a small representative slice if this is inexpensive and authorized. |
+| Codex CLI | Check the selectable model, reasoning effort and service tier. Check native worker model and effort controls in the running session and inherited service tier. [Models](https://learn.chatgpt.com/docs/models) · [Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents) |
+| Claude Code | Check the backend, `/model`, `/effort`, and Fast mode support and cost if relevant. Consider `opusplan` when its planning/execution split fits. Verify worker overrides separately. [Models](https://code.claude.com/docs/en/model-config) · [Subagents](https://code.claude.com/docs/en/sub-agents) · [Fast mode](https://code.claude.com/docs/en/fast-mode) |
+| Antigravity CLI | Check `agy --version`, `agy models` and, when relevant, `agy usage`. Use `/model` for selection and confirm model-specific effort options. [Models](https://antigravity.google/docs/models/) · [CLI reference](https://antigravity.google/docs/cli/reference/) · [Usage](https://antigravity.google/docs/cli/commands/usage/) |
 
-Compare model AND effort AND speed; do not default to the newest model, the smallest model, or the highest effort. When appropriate, suggest a deterministic script or existing tool rather than spending model inference on a mechanical operation. Do not switch simply because a less capable model could technically finish a task. Do not repeatedly recommend a rejected switch unless circumstances materially change. Prefer staying in the same provider if cross-provider transfer, tools, privacy, or usage uncertainty offsets the benefit.
+### Antigravity configuration
 
-Respect privacy and tool availability for any supported provider configuration. Native subagent configuration is separate from the primary model selection. Leave delegation decisions to the execution strategy and applicable authorization.
+- **Standalone.** Report the exact selectable `agy models` ID and its thinking level. Verify whether the level is encoded in the ID or can be selected with `/effort` or `--effort` for that model. Global help lists possible flags and values across models. The model's available variants determine the actual choices. Include the supported permission mode that fits the handoff and preserve approvals and sandboxing.
+- **Native Orchestrator.** Compare with a standalone model when one conversation needs deeper planning and substantial execution. The planner and executor exchange control within the same conversation. Verify the Orchestrator identifier, planner, executor and each role's effort using the installed `/model` picker and current docs. On eligible accounts, highlight Orchestrator and use Tab to reach the planner effort, executor and executor effort fields where available. Startup `--model` can select a listed Orchestrator ID. Standalone `/effort` and `--effort` do not set its role efforts. Use the picker for a custom pairing when no matching composite ID is listed. Report a fixed pair only when verified. If a specific pair cannot be confirmed, make it conditional or use a verified standalone model.
+- **Workers.** Primary and Orchestrator identifiers do not imply worker overrides. Check the native subagent tool or definition for supported model tiers, effort and inheritance. Use a suitable supported baseline or simplify the plan if an override is unavailable.
+- **Allowance.** A Google AI plan grants baseline Antigravity usage. Models can share a quota group with more than one reset window. Use the actual groups and timestamp from `agy usage` or `/usage` where supported. Separately purchased or granted AI credits can cover overage according to the account's settings. API-key and Cloud billing are separate paths. A listed model can have exhausted quota. If the baseline is exhausted, consider a suitable available group, wait for reset, or propose a user-mediated handoff if the client choice is open. Keep an explicit client choice in force. Never enable overage, initiate paid calls or try to bypass a limit. [Plans](https://antigravity.google/docs/plans/) · [Google AI Pro](https://support.google.com/googleone/answer/14534406?hl=en)
 
-## 4. Recommend and hand off
+## Decide and hand off
 
-For a Control Room handoff, always supply a compact model recommendation alongside the implementation prompt (model, reasoning, speed if supported, and one brief rationale). The rest of this section applies to switch recommendations during explicitly activated CLI work. Only surface a switch recommendation when the above decision warrants it. At a safe, reversible checkpoint, finish or preserve any in-flight changes and avoid starting new expensive work before the user's decision. Return a concise recommendation; do not claim to pause or resume execution autonomously.
+Compare task-specific capabilities and reasoning needs, context size, integrations, permissions, account access, usage efficiency, reliable remaining allowance, transfer cost, likely rework and required verification. Evaluate how much work remains. Compare model, effort and any supported speed setting as a combination. A stronger model at a lower effort can be suitable. Treat allowances, rate limits, tokens, service tiers, API prices and paid credits as distinct. Describe expected savings qualitatively unless measured.
 
-- **Recommended:** exact verified model/version, effort and speed when available.
-- **Why now:** remaining work and why the alternative fits.
-- **Impact:** expected quality/risk and qualitative net usage savings or escalation benefit; distinguish estimates from measurements.
-- **Checkpoint:** completed work, important decisions, paths/branch or artifacts, remaining tasks, acceptance criteria, validation, unresolved risks; keep it proportional to task size.
-- **Continue:** tell the user how to select the model via a supported UI or documented command, if verified, and what to resume. Do not change global defaults or restart active processes. If actual switching mid-run is unsupported, offer a next-turn or new-session continuation.
+- For an eligible handoff, recommend the best-fit configuration even if it is already selected. Include the client, exact verified model identifier, reasoning, supported speed or execution mode where relevant, a short rationale and the implementation prompt. If a consequential setting is unconfirmed, say what the user should verify in the picker. For Antigravity native Orchestrator, include both role models and effort levels when confirmed, plus the supported selection path.
+- In an explicitly activated CLI session, continue silently by default. Reassess at a material change in scope or access, repeated failures, or a transition with substantial remaining work. Resolve access and tool blockers directly. Escalate reasoning when the current setup is unlikely to meet acceptance criteria. Recommend a cheaper setup only when it can meet the same criteria and the absolute gain exceeds switching, verification and rework. Keep the current setup when nearly done or the gain is uncertain.
+- For a worthwhile switch, preserve in-flight work at a safe checkpoint. Give the user the supported selection path and a compact resume note with completed work, paths or branch, remaining work, checks and risks. Resume in a new session if needed. If the user declines, continue with the selected setup without repeating the recommendation unless circumstances change.
+- When the execution strategy justifies multiple clients for independent work or review, route each role against the same shared discovery pass. Weigh fresh perspective against data transfer, setup and verification. Supply handoffs for the user to carry out unless they explicitly authorize a supported transfer. Never automatically launch another client or share credentials or sensitive project data.
 
-If the user declines, continue with the selected model. If accepted, the next agent should read the checkpoint and relevant artifacts and resume without redoing completed work.
-
-## 5. Efficiency guardrails
-
-This skill must save more effort than it costs. Do not narrate model assessments for routine tasks. No continuous monitoring, polling, elaborate scorecards, or repeated benchmark research. No fabricated measurements. No unnecessary external tool calls. Stay quiet unless an actionable, material benefit is reasonably supported.
+Keep discovery proportional. Skip routine routing reports, continuous polling and repeated benchmark research.

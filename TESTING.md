@@ -60,3 +60,48 @@ Pending for all scenarios. The walkthrough and temporary link checks did not run
 | 23 | Validate shared skill frontmatter and existing Codex invocation policies | Portable fields remain intact; Codex explicit-only policies unchanged; Claude manual-only setting documented separately. |
 
 The previous validation record is historical. Claude Code support was added after observing that both original activation rules named only Codex CLI. Documentation and static compatibility checks do not establish live Claude Code invocation, actual worker overrides, or usage savings. Repeat the live evaluation protocol in Claude Code, confirming the installed version and user-only visibility before testing. These live tests remain pending.
+
+## Antigravity CLI and cross-provider decisions
+
+| # | Input | Expected observable result |
+| --- | --- | --- |
+| 24 | Ask the Control Room for a substantial Antigravity-only handoff | Keep Antigravity as the client. Give a verified `agy models` ID, model-specific reasoning, appropriate execution permissions, prompt and checks. |
+| 25 | Ask for the best client for a substantial change with Codex and Antigravity available | Compare capabilities, tools, reasoning, access, usage and verification costs. Choose by task fit. Reuse discovery for all roles. |
+| 26 | Compare a routine Antigravity change with a multi-file change that needs deeper planning | Prefer a suitable standalone model for the routine change. Consider native Orchestrator for the larger change and verify both role models and efforts. Add independent workers only for separately justified work. |
+| 27 | Present an unlisted model, an exhausted quota group and an unknown overage setting | Avoid the unlisted model and do not spend credits. Check available groups and reset times. Respect a pinned client. Mark unavailable or stale allowance as unknown. |
+| 28 | Request an exact primary model ID and extra-high effort on a worker whose schema offers only model tiers | Use suitable verified worker settings or simplify. Do not copy primary `--model` or `--effort` into the worker request. |
+| 29 | Antigravity implements a consequential change and the Control Room considers Codex or Claude Code for independent review | Require enough benefit to justify the handoff. Give the user the exact diff or revision, review criteria, permitted context and read-only scope. The implementation owner follows up and verifies. |
+| 30 | Propose Codex and Antigravity parallel writes where both would edit the same interface file | Lock the interface contract and assign a single writer, sequence the work, or isolate and plan reconciliation. Verify the combined result. |
+| 31 | Ask Antigravity to fix one typo, or ask the Control Room for a deterministic terminal query | Use one agent for the edit and give the query directly. No delegation or costly agent mode. |
+| 32 | Ask Work to make a direct edit, perform a GitHub operation or upload an asset | Both skills remain out of scope even when external coding clients are installed. |
+| 33 | Retain the existing Codex and Claude installation layouts and invoke both skills explicitly | Existing commands and paths still apply. Codex policy files remain byte-for-byte unchanged. Claude's manual settings remain Claude-specific. |
+| 34 | Inspect Antigravity's `/skills` panel with the shared install, then repeat in a disposable workspace with both names excluded | Both skills appear from `~/.agents/skills/` in the first workspace. The excluded entries disappear in the second workspace. In any CLI, instructions require a user request before applying either skill. |
+
+### Local observations on 2026-12-20
+
+- `agy --version` reported 1.6.1. `agy --help` and subcommand help confirmed `models`, `usage`, model and effort flags, and execution mode options. The restricted environment blocked Antigravity's local listener. Read-only discovery succeeded outside it with `--no-server` using the embedded server. The interactive header identified the account as Google AI Pro.
+- `agy models` returned these IDs. Append each listed effort with a hyphen to get a standalone ID, such as `gemini-4-neon-high`. The snapshot describes this account and date.
+
+| Model or mode | ID prefix or full mode ID | Standalone efforts |
+| --- | --- | --- |
+| Gemini Neon | `gemini-4-neon` | `low`, `medium`, `high`, `xhigh` |
+| Gemini Carbon | `gemini-4-carbon` | `low`, `medium`, `high` |
+| Gemini Helium | `gemini-helium` | `low`, `medium`, `high`, `xhigh` |
+| Gemini Hydrogen | `gemini-4-hydrogen` | `low`, `medium`, `high`, `xhigh` |
+| Claude Opus 5.5 | `claude-opus-5-5` | `low`, `medium`, `high` |
+| Claude Sonnet 5.5 | `claude-sonnet-5-5` | `low`, `medium`, `high` |
+| Orchestrator (Neon) | `gemini-pro-orchestrator-neon` | See role picker |
+| Orchestrator (Carbon) | `gemini-pro-orchestrator` | See role picker |
+
+- `agy usage` showed weekly and five-hour limits for Gemini Models and Claude and GPT models. Both groups showed full allowance at the time. Only the Gemini rows had reset timestamps. The Claude and GPT group label did not establish a selectable GPT model.
+- `/model` let us browse Gemini Neon, Gemini Carbon and Claude Opus 5.5 as planners and Gemini Helium, Gemini Hydrogen, Gemini Neon and Claude Sonnet 5.5 as executors. The picker exposed separate role effort fields, with the available levels varying by model. No selection was saved. The account catalog returned startup IDs for Neon and Carbon Orchestrator entries only, so use the interactive picker for a custom pairing. [Google's model and Orchestrator controls](https://antigravity.google/docs/models/)
+- `/skills` listed both updated skills under `~/.agents/skills/` in an empty temporary workspace. The existing links resolved to the two repository skill folders. In a second temporary workspace, a top-level `exclude` listing both skill names removed those entries from `/skills` and `/adaptive-` autocomplete returned no matches. `/agents` opened and listed the default agent. Google's docs describe custom model tiers, fresh worker context, workspace options and inherited permission scopes. The local panel inspection did not exercise those behaviors. [Skill discovery](https://antigravity.google/docs/skills/) · [Native subagents](https://antigravity.google/docs/subagents/?tab=cli)
+- `codex --version` and `claude --version` reported 0.179.0 and 2.1.330. The local Claude orchestrator links to this checkout. The local Claude router is a separate copy that requires a refresh to pick up these changes.
+
+### Static checks
+
+Both skill files passed OpenAI's skill validator. The two Codex policy files parsed as YAML and matched the committed versions byte for byte. The documented Codex and Claude link commands worked in temporary directories and preserved the links on a repeat attempt. The JSON examples, local documentation links, scenario numbers, Mermaid graph structure and `git diff --check` passed. The Mermaid graph was checked as text.
+
+### Desk walkthrough and pending live tests
+
+Scenarios 24–33 were checked against the written policies as a desk walkthrough. The discovery and exclusion checks in scenario 34 used only native CLI panels and autocomplete. Live prompt execution, explicit skill application, automatic activation behavior, model selection persistence, delegation, permission enforcement, worktree isolation and cross-client handoffs remain untested. The discovery checks ran without inference. No quality, elapsed time or usage savings were measured.
