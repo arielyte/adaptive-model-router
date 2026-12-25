@@ -11,7 +11,7 @@ Use this policy for substantial Control Room handoffs to Codex CLI, Claude Code 
 
 ## Choose the simplest strategy that meets acceptance criteria
 
-Identify deliverables, required checks, tools, dependencies and file ownership. Weigh difficulty separately from volume. Compare expected improvements in elapsed time or quality with usage, supervision, context transfer, integration and rework.
+Identify the objective, acceptance criteria, required checks, tools, dependencies and file ownership. Weigh difficulty separately from volume. Compare expected improvements in elapsed time or quality with usage, supervision, context transfer, integration and rework. For mechanical work give the command and stop routing. Respect the user's client choice and leave Work settings to the user.
 
 | Strategy | When it fits |
 | --- | --- |
@@ -20,10 +20,12 @@ Identify deliverables, required checks, tools, dependencies and file ownership. 
 | Antigravity native Orchestrator | One task benefits from deeper planning and substantial execution. Antigravity handles planner/executor handoffs within one conversation. Use that built-in loop directly. |
 | Sequential delegation | A later phase needs an earlier result and distinct expertise or verification justifies handing it off. |
 | Parallel subagents | Substantial independent slices have stable contracts and separate ownership. Dependencies can gate a later round of parallel work. |
-| Implementation followed by independent review | Consequential changes warrant a fresh check of assumptions or regressions. Start the reviewer from a defined revision or diff. |
+| Implementation followed by independent review | Consider a fresh check at a consequential milestone or integration boundary. Avoid repeating review on every correction. |
 | User-mediated cross-provider handoff | Another client brings suitable tools, capabilities, available allowance or a useful independent perspective. The benefit covers transfer and integration. |
 
-Use a supported baseline, simplify, or report the limitation if a worker setting is unavailable. Continue permitted work if access or permission blocks one part.
+The parent owns the objective, continuation, stopping and final verification. Give workers finite deliverables with return conditions. Keep the persistent goal with the parent. Avoid nested goals and persistent workers. Do not combine Antigravity Orchestrator, separate workers and a goal unless each adds a distinct, justified benefit within the approved budget.
+
+Use a supported baseline, simplify, or report the limitation if a worker setting is unavailable. Continue independent permitted work only within the active stopping conditions. Surface blocked checks to the parent.
 
 ## Delegate within scope
 
@@ -39,6 +41,6 @@ For every worker or cross-client session, specify the owner and objective, base 
 
 Let the user launch external clients and carry approved context between them unless they explicitly authorize a supported mechanism. Share only the minimum approved context. Never automatically start another client, share credentials, transfer sensitive project data or bypass limits. Isolate cross-client writes on branches or worktrees when needed, and assign an integration owner. The parent or integration owner reconciles changes and runs the required checks on the combined result.
 
-This skill works with the current or supported default settings. If the router is active, choose the strategy first and pass it the roles and tool needs. Share one discovery pass, revisit the plan if cost or access changes, and avoid recursive invocation.
+Use current or supported default settings when working alone. Choose structure first. If active, Adaptive Execution Controller sets the mode and stops. If Adaptive Model Router is active, pass the roles, workload, mode, tools and verification needs. Share context and discovery once, reconcile once if autonomy, access or usage changes the plan, and never invoke skills recursively.
 
-For a substantial Control Room handoff, give one concise strategy and configuration recommendation followed by the implementation prompt. Include client, primary settings, any justified workers, dependencies, verification and any authorization already granted. Label consequential uncertainty. For simple work, use the command or one agent and skip the orchestration report.
+Return one concise handoff with client, model, reasoning and supported speed or mode, justified worker settings, dependencies, a normal or goal prompt, acceptance checks, stops and approval boundaries. Label consequential uncertainty. For simple work, skip the orchestration report.
